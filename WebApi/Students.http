@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:5068
+@studentId = 1
+@userToken = replace-with-user-jwt
+@adminToken = replace-with-admin-jwt
+
+### Register a normal account
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "student.user",
+  "password": "Student@12345"
+}
+
+### Log in as a normal user
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "student.user",
+  "password": "Student@12345"
+}
+
+### Publicly list and filter students
+GET {{baseUrl}}/student?pageNumber=1&pageSize=10&grade=10-A
+
+### Publicly get one student
+GET {{baseUrl}}/student/{{studentId}}
+
+### Create a student (requires any registered user's JWT)
+POST {{baseUrl}}/student
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Amina",
+  "lastName": "Karimova",
+  "email": "amina.karimova@example.com",
+  "age": 16,
+  "grade": "10-A"
+}
+
+### Update a student (requires an Admin JWT)
+PUT {{baseUrl}}/student/{{studentId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Amina",
+  "lastName": "Karimova",
+  "email": "amina.karimova@example.com",
+  "age": 17,
+  "grade": "11-A"
+}
+
+### Delete a student (requires an Admin JWT)
+DELETE {{baseUrl}}/student/{{studentId}}
+Authorization: Bearer {{adminToken}}
+
+### Log out (JWT logout is client-side token removal)
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{userToken}}
